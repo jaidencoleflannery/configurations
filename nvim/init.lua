@@ -49,6 +49,44 @@ require("lazy").setup({
             })
         end,
     },
+    {
+        "nvim-mini/mini.starter",
+        opts = {
+            header = [[
+                       .,,uod8B8bou,,.
+              ..,uod8BBBBBBBBBBBBBBBBRPFT?l!i:.
+         ,=m8BBBBBBBBBBBBBBBRPFT?!||||||||||||||
+         !...:!TVBBBRPFT||||||||||!!^^""'   ||||
+         !.......:!?|||||!!^^""'            ||||
+         !.........||||                     ||||
+         !.........||||  ##                 ||||
+         !.........||||                     ||||
+         !.........||||                     ||||
+         !.........||||                     ||||
+         !.........||||                     ||||
+         `.........||||                    ,||||
+          .;.......||||               _.-!!|||||
+   .,uodWBBBBb.....||||       _.-!!|||||||||!:'
+!YBBBBBBBBBBBBBBb..!|||:..-!!|||||||!iof68BBBBBb....
+!..YBBBBBBBBBBBBBBb!!||||||||!iof68BBBBBBRPFT?!::   `.
+!....YBBBBBBBBBBBBBBbaaitf68BBBBBBRPFT?!:::::::::     `.
+!......YBBBBBBBBBBBBBBBBBBBRPFT?!::::::;:!^"`;:::       `.
+!........YBBBBBBBBBBRPFT?!::::::::::^''...::::::;         iBBbo.
+`..........YBRPFT?!::::::::::::::::::::::::;iof68bo.      WBBBBbo.
+  `..........:::::::::::::::::::::::;iof688888888888b.     `YBBBP^'
+    `........::::::::::::::::;iof688888888888888888888b.     `
+      `......:::::::::;iof688888888888888888888888888888b.
+        `....:::;iof688888888888888888888888888888888899fT!
+          `..::!8888888888888888888888888888888899fT|!^"'
+            `' !!988888888888888888888888899fT|!^"'
+                `!!8888888888888888899fT|!^"'
+                  `!988888888899fT|!^"'
+                    `!9899fT|!^"'
+                      `!^"']],
+            footer = "",
+            query_updaters = "",
+        },
+    },
     { "williamboman/mason.nvim" },
     {
         "sudo-tee/opencode.nvim",
@@ -502,6 +540,13 @@ end, { desc = "terminal kill." })
 -- keybindings
 vim.keymap.set("n", "<leader>fe", ":Ex<CR>", { desc = "Open netrw explorer" })
 vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", { desc = "Toggle file tree" })
+vim.api.nvim_create_autocmd("User", {
+    pattern = "MiniStarterOpened",
+    callback = function(ev)
+        vim.keymap.set("n", "j", function() MiniStarter.update_current_item("next") end, { buffer = ev.buf, desc = "Starter next item" })
+        vim.keymap.set("n", "k", function() MiniStarter.update_current_item("prev") end, { buffer = ev.buf, desc = "Starter prev item" })
+    end,
+})
 
 -- Reapply after filetype plugins and EditorConfig set buffer-local options.
 vim.api.nvim_create_autocmd({ "FileType", "BufReadPost", "BufNewFile" }, {
